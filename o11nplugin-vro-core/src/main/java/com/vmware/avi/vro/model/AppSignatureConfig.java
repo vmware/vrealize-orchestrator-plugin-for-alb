@@ -26,18 +26,18 @@ import org.springframework.stereotype.Service;
 public class AppSignatureConfig extends AviRestResource {
     @JsonProperty("app_signature_sync_interval")
     @JsonInclude(Include.NON_NULL)
-    private Integer appSignatureSyncInterval = 1440;
+    private Integer appSignatureSyncInterval = 60;
 
 
 
   /**
    * This is the getter method this will return the attribute value.
    * Application signature db sync interval in minutes.
-   * Allowed values are 1440-10080.
+   * Allowed values are 60-10080.
    * Field introduced in 20.1.4.
    * Unit is min.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-   * Default value when not specified in API or module is interpreted by Avi Controller as 1440.
+   * Default value when not specified in API or module is interpreted by Avi Controller as 60.
    * @return appSignatureSyncInterval
    */
   @VsoMethod
@@ -48,11 +48,11 @@ public class AppSignatureConfig extends AviRestResource {
   /**
    * This is the setter method to the attribute.
    * Application signature db sync interval in minutes.
-   * Allowed values are 1440-10080.
+   * Allowed values are 60-10080.
    * Field introduced in 20.1.4.
    * Unit is min.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-   * Default value when not specified in API or module is interpreted by Avi Controller as 1440.
+   * Default value when not specified in API or module is interpreted by Avi Controller as 60.
    * @param appSignatureSyncInterval set the appSignatureSyncInterval.
    */
   @VsoMethod
