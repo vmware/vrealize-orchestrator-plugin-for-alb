@@ -28,6 +28,10 @@ public class CRSDeploymentFailure extends AviRestResource {
     @JsonInclude(Include.NON_NULL)
     private List<CRSDetails> crsInfo;
 
+    @JsonProperty("crs_train")
+    @JsonInclude(Include.NON_NULL)
+    private String crsTrain = "CRS";
+
     @JsonProperty("message")
     @JsonInclude(Include.NON_NULL)
     private String message;
@@ -80,6 +84,32 @@ public class CRSDeploymentFailure extends AviRestResource {
 
   /**
    * This is the getter method this will return the attribute value.
+   * Name of the crs format of the updates that failed to install, which is crs for the legacy format and crs-n for the crs train n.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as "CRS".
+   * @return crsTrain
+   */
+  @VsoMethod
+  public String getCrsTrain() {
+    return crsTrain;
+  }
+
+  /**
+   * This is the setter method to the attribute.
+   * Name of the crs format of the updates that failed to install, which is crs for the legacy format and crs-n for the crs train n.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as "CRS".
+   * @param crsTrain set the crsTrain.
+   */
+  @VsoMethod
+  public void setCrsTrain(String  crsTrain) {
+    this.crsTrain = crsTrain;
+  }
+
+  /**
+   * This is the getter method this will return the attribute value.
    * Error message to be conveyed to controller ui.
    * Field introduced in 20.1.1.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
@@ -116,7 +146,8 @@ public boolean equals(java.lang.Object o) {
   }
   CRSDeploymentFailure objCRSDeploymentFailure = (CRSDeploymentFailure) o;
   return   Objects.equals(this.crsInfo, objCRSDeploymentFailure.crsInfo)&&
-  Objects.equals(this.message, objCRSDeploymentFailure.message);
+  Objects.equals(this.message, objCRSDeploymentFailure.message)&&
+  Objects.equals(this.crsTrain, objCRSDeploymentFailure.crsTrain);
 }
 
 @Override
@@ -124,6 +155,7 @@ public String toString() {
   StringBuilder sb = new StringBuilder();
   sb.append("class CRSDeploymentFailure {\n");
       sb.append("    crsInfo: ").append(toIndentedString(crsInfo)).append("\n");
+        sb.append("    crsTrain: ").append(toIndentedString(crsTrain)).append("\n");
         sb.append("    message: ").append(toIndentedString(message)).append("\n");
       sb.append("}");
   return sb.toString();

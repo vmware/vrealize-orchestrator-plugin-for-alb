@@ -1088,6 +1088,7 @@ public class Constants {
     public static final String FINDER_VRO_SEMIGRATEEVENTDETAILS = "SeMigrateEventDetails";
     public static final String FINDER_VRO_SENTPSYNCHRONIZATIONFAILED = "SeNtpSynchronizationFailed";
     public static final String FINDER_VRO_SEOBJSYNCPEERDOWNDETAILS = "SeObjsyncPeerDownDetails";
+    public static final String FINDER_VRO_SEOLDHWEVENTDETAILS = "SeOldHwEventDetails";
     public static final String FINDER_VRO_SEPCAPMODEEVENTDETAILS = "SePcapModeEventDetails";
     public static final String FINDER_VRO_SEPERSISTENCEEVENTDETAILS = "SePersistenceEventDetails";
     public static final String FINDER_VRO_SEPOOLLBEVENTDETAILS = "SePoolLbEventDetails";

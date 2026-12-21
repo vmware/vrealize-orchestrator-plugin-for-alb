@@ -28,6 +28,10 @@ public class CRSUpdateDetails extends AviRestResource {
     @JsonInclude(Include.NON_NULL)
     private List<CRSDetails> crsInfo;
 
+    @JsonProperty("crs_train")
+    @JsonInclude(Include.NON_NULL)
+    private String crsTrain = "CRS";
+
 
 
   /**
@@ -74,6 +78,32 @@ public class CRSUpdateDetails extends AviRestResource {
   }
 
 
+  /**
+   * This is the getter method this will return the attribute value.
+   * Name of the crs format of the updates, which is crs for the legacy format and crs-n for the crs train n.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as "CRS".
+   * @return crsTrain
+   */
+  @VsoMethod
+  public String getCrsTrain() {
+    return crsTrain;
+  }
+
+  /**
+   * This is the setter method to the attribute.
+   * Name of the crs format of the updates, which is crs for the legacy format and crs-n for the crs train n.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as "CRS".
+   * @param crsTrain set the crsTrain.
+   */
+  @VsoMethod
+  public void setCrsTrain(String  crsTrain) {
+    this.crsTrain = crsTrain;
+  }
+
 
 
 @Override
@@ -85,7 +115,8 @@ public boolean equals(java.lang.Object o) {
     return false;
   }
   CRSUpdateDetails objCRSUpdateDetails = (CRSUpdateDetails) o;
-  return   Objects.equals(this.crsInfo, objCRSUpdateDetails.crsInfo);
+  return   Objects.equals(this.crsInfo, objCRSUpdateDetails.crsInfo)&&
+  Objects.equals(this.crsTrain, objCRSUpdateDetails.crsTrain);
 }
 
 @Override
@@ -93,6 +124,7 @@ public String toString() {
   StringBuilder sb = new StringBuilder();
   sb.append("class CRSUpdateDetails {\n");
       sb.append("    crsInfo: ").append(toIndentedString(crsInfo)).append("\n");
+        sb.append("    crsTrain: ").append(toIndentedString(crsTrain)).append("\n");
       sb.append("}");
   return sb.toString();
 }

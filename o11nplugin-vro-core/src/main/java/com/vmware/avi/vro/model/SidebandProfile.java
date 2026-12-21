@@ -41,6 +41,8 @@ public class SidebandProfile extends AviRestResource {
   /**
    * This is the getter method this will return the attribute value.
    * Ip address of the sideband server.
+   * A maximum of 4 sideband servers is supported.
+   * Maximum of 4 items allowed.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
    * Default value when not specified in API or module is interpreted by Avi Controller as null.
    * @return ip
@@ -53,6 +55,8 @@ public class SidebandProfile extends AviRestResource {
   /**
    * This is the setter method. this will set the ip
    * Ip address of the sideband server.
+   * A maximum of 4 sideband servers is supported.
+   * Maximum of 4 items allowed.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
    * Default value when not specified in API or module is interpreted by Avi Controller as null.
    * @return ip
@@ -65,6 +69,8 @@ public class SidebandProfile extends AviRestResource {
   /**
    * This is the setter method this will set the ip
    * Ip address of the sideband server.
+   * A maximum of 4 sideband servers is supported.
+   * Maximum of 4 items allowed.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
    * Default value when not specified in API or module is interpreted by Avi Controller as null.
    * @return ip
