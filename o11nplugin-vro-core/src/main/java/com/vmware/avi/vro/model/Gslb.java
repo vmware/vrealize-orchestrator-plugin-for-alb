@@ -94,7 +94,7 @@ public class Gslb extends AviRestResource {
 
     @JsonProperty("short_probe_interval")
     @JsonInclude(Include.NON_NULL)
-    private Integer shortProbeInterval = 30;
+    private Integer shortProbeInterval = 15;
 
     @JsonProperty("sites")
     @JsonInclude(Include.NON_NULL)
@@ -605,7 +605,7 @@ public class Gslb extends AviRestResource {
    * Field introduced in 31.1.1.
    * Unit is sec.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-   * Default value when not specified in API or module is interpreted by Avi Controller as 30.
+   * Default value when not specified in API or module is interpreted by Avi Controller as 15.
    * @return shortProbeInterval
    */
   @VsoMethod
@@ -620,7 +620,7 @@ public class Gslb extends AviRestResource {
    * Field introduced in 31.1.1.
    * Unit is sec.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-   * Default value when not specified in API or module is interpreted by Avi Controller as 30.
+   * Default value when not specified in API or module is interpreted by Avi Controller as 15.
    * @param shortProbeInterval set the shortProbeInterval.
    */
   @VsoMethod
