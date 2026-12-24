@@ -826,6 +826,7 @@ public class Constants {
     public static final String FINDER_VRO_NTLMLOG = "NtlmLog";
     public static final String FINDER_VRO_NTPWEAKAUTHALGORITHMEVENTDETAILS = "NtpWeakAuthAlgorithmEventDetails";
     public static final String FINDER_VRO_NUAGESDNCONTROLLER = "NuageSDNController";
+    public static final String FINDER_VRO_OAUTH2CLIENTCREDENTIALS = "OAuth2ClientCredentials";
     public static final String FINDER_VRO_OAUTHAPPSETTINGS = "OAuthAppSettings";
     public static final String FINDER_VRO_OAUTHPROFILE = "OAuthProfile";
     public static final String FINDER_VRO_OAUTHRESOURCESERVER = "OAuthResourceServer";
@@ -835,7 +836,14 @@ public class Constants {
     public static final String FINDER_VRO_OCISETUP = "OCISetup";
     public static final String FINDER_VRO_OCSPCONFIG = "OCSPConfig";
     public static final String FINDER_VRO_OCSPRESPONSEINFO = "OCSPResponseInfo";
+    public static final String FINDER_VRO_OIDCBEARERAUTHFAILEDDETAILS = "OIDCBearerAuthFailedDetails";
+    public static final String FINDER_VRO_OIDCCLIENTASSERTION = "OIDCClientAssertion";
+    public static final String FINDER_VRO_OIDCCLIENTAUTHREJECTEDDETAILS = "OIDCClientAuthRejectedDetails";
+    public static final String FINDER_VRO_OIDCCLIENTSECRETDETAILS = "OIDCClientSecretDetails";
     public static final String FINDER_VRO_OIDCCONFIG = "OIDCConfig";
+    public static final String FINDER_VRO_OIDCIDPUNREACHABLEDETAILS = "OIDCIdPUnreachableDetails";
+    public static final String FINDER_VRO_OIDCSECRETROTATION = "OIDCSecretRotation";
+    public static final String FINDER_VRO_OIDCSESSIONTERMINATEDDETAILS = "OIDCSessionTerminatedDetails";
     public static final String FINDER_VRO_OSHIFTK8SCONFIGURATION = "OShiftK8SConfiguration";
     public static final String FINDER_VRO_OAUTHLOG = "OauthLog";
     public static final String FINDER_VRO_OAUTHSUBREQUESTLOG = "OauthSubRequestLog";
