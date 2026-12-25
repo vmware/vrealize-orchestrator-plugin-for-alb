@@ -466,6 +466,8 @@ public class SSLCertificate extends AviRestResource {
   /**
    * This is the getter method this will return the attribute value.
    * Subjectaltname that provides additional subject identities.
+   * A value without a prefix is a dns name (wildcards allowed) or an ip address.
+   * Use the prefixes email , uri  and upn  for an email address, a uri (with scheme) and a user principal name respectively.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
    * Default value when not specified in API or module is interpreted by Avi Controller as null.
    * @return subjectAltNames
@@ -478,6 +480,8 @@ public class SSLCertificate extends AviRestResource {
   /**
    * This is the setter method. this will set the subjectAltNames
    * Subjectaltname that provides additional subject identities.
+   * A value without a prefix is a dns name (wildcards allowed) or an ip address.
+   * Use the prefixes email , uri  and upn  for an email address, a uri (with scheme) and a user principal name respectively.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
    * Default value when not specified in API or module is interpreted by Avi Controller as null.
    * @return subjectAltNames
@@ -490,6 +494,8 @@ public class SSLCertificate extends AviRestResource {
   /**
    * This is the setter method this will set the subjectAltNames
    * Subjectaltname that provides additional subject identities.
+   * A value without a prefix is a dns name (wildcards allowed) or an ip address.
+   * Use the prefixes email , uri  and upn  for an email address, a uri (with scheme) and a user principal name respectively.
    * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
    * Default value when not specified in API or module is interpreted by Avi Controller as null.
    * @return subjectAltNames
