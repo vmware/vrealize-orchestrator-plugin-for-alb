@@ -120,6 +120,10 @@ public class SSLKeyAndCertificate extends AviRestResource {
     @JsonInclude(Include.NON_NULL)
     private OCSPResponseInfo ocspResponseInfo;
 
+    @JsonProperty("reuse_existing_key")
+    @JsonInclude(Include.NON_NULL)
+    private Boolean reuseExistingKey;
+
     @JsonProperty("skip_auto_chain")
     @JsonInclude(Include.NON_NULL)
     private Boolean skipAutoChain = false;
@@ -789,6 +793,40 @@ public class SSLKeyAndCertificate extends AviRestResource {
 
   /**
    * This is the getter method this will return the attribute value.
+   * Controls private key handling when the certificate is renewed through its certificate management profile.
+   * If true, the existing private key is reused.
+   * If false, a new key is generated on every renewal.
+   * For a certificate bound to a hardware security module group, the new key is created in the hsm under a new label, and the previous keys of the
+   * certificate are deleted from the hsm after the renewal succeeds.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as null.
+   * @return reuseExistingKey
+   */
+  @VsoMethod
+  public Boolean getReuseExistingKey() {
+    return reuseExistingKey;
+  }
+
+  /**
+   * This is the setter method to the attribute.
+   * Controls private key handling when the certificate is renewed through its certificate management profile.
+   * If true, the existing private key is reused.
+   * If false, a new key is generated on every renewal.
+   * For a certificate bound to a hardware security module group, the new key is created in the hsm under a new label, and the previous keys of the
+   * certificate are deleted from the hsm after the renewal succeeds.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as null.
+   * @param reuseExistingKey set the reuseExistingKey.
+   */
+  @VsoMethod
+  public void setReuseExistingKey(Boolean  reuseExistingKey) {
+    this.reuseExistingKey = reuseExistingKey;
+  }
+
+  /**
+   * This is the getter method this will return the attribute value.
    * When set to true, disables automatic ca certificate chain discovery based on issuer common name (cn).
    * The user must explicitly specify the desired ca certificates via the ca_certs field.
    * Not allowed for ca/intermediate type certificates.
@@ -973,7 +1011,8 @@ public boolean equals(java.lang.Object o) {
   Objects.equals(this.markers, objSSLKeyAndCertificate.markers)&&
   Objects.equals(this.importKeyToHsm, objSSLKeyAndCertificate.importKeyToHsm)&&
   Objects.equals(this.isFederated, objSSLKeyAndCertificate.isFederated)&&
-  Objects.equals(this.skipAutoChain, objSSLKeyAndCertificate.skipAutoChain);
+  Objects.equals(this.skipAutoChain, objSSLKeyAndCertificate.skipAutoChain)&&
+  Objects.equals(this.reuseExistingKey, objSSLKeyAndCertificate.reuseExistingKey);
 }
 
 @Override
@@ -1003,6 +1042,7 @@ public String toString() {
         sb.append("    ocspErrorStatus: ").append(toIndentedString(ocspErrorStatus)).append("\n");
         sb.append("    ocspResponderUrlListFromCerts: ").append(toIndentedString(ocspResponderUrlListFromCerts)).append("\n");
         sb.append("    ocspResponseInfo: ").append(toIndentedString(ocspResponseInfo)).append("\n");
+        sb.append("    reuseExistingKey: ").append(toIndentedString(reuseExistingKey)).append("\n");
         sb.append("    skipAutoChain: ").append(toIndentedString(skipAutoChain)).append("\n");
         sb.append("    status: ").append(toIndentedString(status)).append("\n");
         sb.append("    tenantRef: ").append(toIndentedString(tenantRef)).append("\n");

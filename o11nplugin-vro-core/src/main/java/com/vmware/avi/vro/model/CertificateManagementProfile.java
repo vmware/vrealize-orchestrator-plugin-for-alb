@@ -32,6 +32,10 @@ public class CertificateManagementProfile extends AviRestResource {
     @JsonInclude(Include.NON_NULL)
     private String name;
 
+    @JsonProperty("pki_profile_ref")
+    @JsonInclude(Include.NON_NULL)
+    private String pkiProfileRef;
+
     @JsonProperty("run_script_ref")
     @JsonInclude(Include.NON_NULL)
     private String runScriptRef;
@@ -120,6 +124,36 @@ public class CertificateManagementProfile extends AviRestResource {
   @VsoMethod
   public void setName(String  name) {
     this.name = name;
+  }
+
+  /**
+   * This is the getter method this will return the attribute value.
+   * Reference to the pki profile containing ca certificates used by the certificate renewal control script.
+   * If no value is passed, the system trust store is passed to the script.
+   * It is a reference to an object of type pkiprofile.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as null.
+   * @return pkiProfileRef
+   */
+  @VsoMethod
+  public String getPkiProfileRef() {
+    return pkiProfileRef;
+  }
+
+  /**
+   * This is the setter method to the attribute.
+   * Reference to the pki profile containing ca certificates used by the certificate renewal control script.
+   * If no value is passed, the system trust store is passed to the script.
+   * It is a reference to an object of type pkiprofile.
+   * Field introduced in 32.1.6.
+   * Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+   * Default value when not specified in API or module is interpreted by Avi Controller as null.
+   * @param pkiProfileRef set the pkiProfileRef.
+   */
+  @VsoMethod
+  public void setPkiProfileRef(String  pkiProfileRef) {
+    this.pkiProfileRef = pkiProfileRef;
   }
 
   /**
@@ -271,6 +305,7 @@ public boolean equals(java.lang.Object o) {
   Objects.equals(this.name, objCertificateManagementProfile.name)&&
   Objects.equals(this.scriptParams, objCertificateManagementProfile.scriptParams)&&
   Objects.equals(this.runScriptRef, objCertificateManagementProfile.runScriptRef)&&
+  Objects.equals(this.pkiProfileRef, objCertificateManagementProfile.pkiProfileRef)&&
   Objects.equals(this.markers, objCertificateManagementProfile.markers)&&
   Objects.equals(this.tenantRef, objCertificateManagementProfile.tenantRef);
 }
@@ -281,6 +316,7 @@ public String toString() {
   sb.append("class CertificateManagementProfile {\n");
       sb.append("    markers: ").append(toIndentedString(markers)).append("\n");
         sb.append("    name: ").append(toIndentedString(name)).append("\n");
+        sb.append("    pkiProfileRef: ").append(toIndentedString(pkiProfileRef)).append("\n");
         sb.append("    runScriptRef: ").append(toIndentedString(runScriptRef)).append("\n");
         sb.append("    scriptParams: ").append(toIndentedString(scriptParams)).append("\n");
         sb.append("    tenantRef: ").append(toIndentedString(tenantRef)).append("\n");
